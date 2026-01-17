@@ -4,8 +4,8 @@ services:
     container_name: sentimen_web
     ports:
       - "8096:80"
-    volumes:
-      - ./src:/var/www/html
+    # volumes:
+    #   - ./src:/var/www/html
     networks:
       - sentimen_network
 
