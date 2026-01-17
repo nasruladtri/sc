@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    container_name: sentimen_web
+    ports:
+      - "8096:80"
+    volumes:
+      - ./src:/var/www/html
+    networks:
+      - sentimen_network
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: sentimen_tunnel
+    restart: unless-stopped
+    # command: tunnel --no-autoupdate run --url http://sentimen_web:80 
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=eyJhIjoiNjE0NTE0NTJiZTdiZWI2MDIyYzE3ZTc1YjlmMDFiMzIiLCJ0IjoiYmFhMTVlNTItYzAwMC00NjA5LThjNzEtMTAwZDE0ZmM3M2ZmIiwicyI6Ik5qaG1Oall5T1RJdE5HUm1OeTAwTTJVMUxXRmlaRGd0TkRGbE1UUXdaRFZrWm1VeiJ9
+    networks:
+      - sentimen_network
+
+networks:
+  sentimen_network:
+    driver: bridge

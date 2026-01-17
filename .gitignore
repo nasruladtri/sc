@@ -1,0 +1,17 @@
+# Ignore Docker volumes data
+db_data/
+
+# Ignore Configuration files  (contains API keys)
+src/config.php
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore temporary files
+*.tmp
+*.log
