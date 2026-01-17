@@ -2,7 +2,7 @@
 db_data/
 
 # Ignore Configuration files  (contains API keys)
-src/config.php
+# src/config.php
 
 # Ignore IDE files
 .vscode/
