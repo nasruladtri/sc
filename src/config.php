@@ -5,7 +5,7 @@
  */
 
 // Settingan API AI nih boss
-define('AI_API_KEY', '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');
+define('AI_API_KEY', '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');
 define('AI_MODEL', 'google/gemini-2.0-flash-001'); // OpenRouter Model ID
 define('AI_API_URL', 'https://openrouter.ai/api/v1/chat/completions');
 
